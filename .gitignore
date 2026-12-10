@@ -1,0 +1,5 @@
+firmware/.pio/
+firmware/.vscode/
+__pycache__/
+*.pyc
+host/logs/

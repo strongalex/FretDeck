@@ -1,0 +1,4 @@
+pyserial
+pyyaml
+mido
+python-rtmidi

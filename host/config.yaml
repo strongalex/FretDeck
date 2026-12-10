@@ -1,0 +1,49 @@
+# Hand-edited defaults. The GUI saves what you calibrate to calibration.yaml, which overrides these.
+
+port: ""                   # COM3 or similar. Blank picks the first port
+
+limits:                    # sent at connect. Each is scaled by the speed slider
+  vx: 300                  # carriage, mm/s
+  ax: 6000                 # carriage, mm/s^2
+  vphi: 1200               # pick, deg/s
+  aphi: 24000              # pick, deg/s^2
+  vbelt: 250               # mm/s of belt the SERVO42Cs keep up with. Streamed paths stay under it
+
+signs: [1, -1, -1]         # motor A, motor B, pick direction. Flip direction in the GUI changes the last
+travel: 125                # mm, until the far end is set in the GUI
+
+gestures:                  # heights are mm, measured from each string's top (Set records it)
+  clear_mm: 1.2            # tip above the highest string top while travelling and at each end of a pluck
+  dig_mm: 1.3              # tip below a string's top at the bottom of a pluck on it
+  strum_dig_mm: 1.0        # tip below the string tops while strumming
+  string_height: 1.3       # string top above the lowest tip point, for strings whose height is not measured
+  pluck_lean: lead         # lead, hop, trail or fixed
+  pluck_width: 0.6         # how far the tip sweeps, as a fraction of string spacing
+  tilt_trim: 0.4           # degrees of tilt added against each 100 mm/s of carriage speed. Evens out left and right plucks
+  pluck_time: 0            # seconds for one pluck at full velocity. 0 is as fast as the limits allow
+  tip_radius: 51.6         # pulley center difference, mm from the pulley center to the pick tip
+  string_margin: 6         # mm past the outer strings for strums, parking and flips
+  string_spacing: 10.5     # mm, only used until the strings are taught
+  ready_wait: 1.0          # seconds to pause past the highest string before the first pluck
+  end_zone: 30             # mm at each end the sweep and weave demos stay out of
+
+tuning: E2 A2 D3 G3 B3 E4     # how the guitar is strung, low string first. MIDI songs use it to pick strings
+
+midi:
+  input: loopMIDI          # input port name, or part of it
+  channel: null            # 1 to 16, or null for any
+  notes:                   # note number: string (1 = high E, 6 = low E)
+    40: 6                  # E2
+    45: 5                  # A2
+    50: 4                  # D3
+    55: 3                  # G3
+    59: 2                  # B3
+    64: 1                  # E4
+  nearest: true            # other notes pluck the string whose note is closest
+  strum_down: 36           # C2
+  strum_up: 38             # D2
+  max_queued: 6            # notes waiting to play before new ones are dropped
+
+frets:
+  carriage: {5: 0, 2: 1, 4: 2, 6: 3, 3: 4, 1: 5}   # string: Mega driver 0-5. Driver 5 (string 1) has no motor yet
+  ring: 0.5          # default seconds a string rings before its carriage moves on. Set on the Frets tab
